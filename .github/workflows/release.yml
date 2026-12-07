@@ -76,7 +76,7 @@ jobs:
           cat release-assets/SHA256SUMS.txt
 
       - name: Create GitHub prerelease
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name == 'v0.1.0-beta.5' && 'Scrobblix v0.1.0-beta.5 - Local storage compatibility (unsigned preview)' || github.ref_name == 'v0.1.0-beta.4' && 'Scrobblix v0.1.0-beta.4 - Windows x64 startup fix (unsigned preview)' || format('Scrobblix {0} - Preview', github.ref_name) }}
