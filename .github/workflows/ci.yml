@@ -458,7 +458,7 @@ jobs:
           name: Scrobblix-Windows-TestBundle
           path: artifacts/Scrobblix-Windows-TestBundle.zip
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
 
       - name: Upload browser companion package
         if: ${{ needs.classify-changes.result == 'success' && needs.classify-changes.outputs.docs_only != 'true' }}
@@ -467,7 +467,7 @@ jobs:
           name: Scrobblix-BrowserCompanion
           path: artifacts/Scrobblix-BrowserCompanion.zip
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
 
   portable-zip-startup:
     # A new runner, no runtime installation step, and the exact final ZIP used for delivery.
@@ -510,6 +510,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          retention-days: 7
           name: legacy-profile-zip-startup
           path: ${{ runner.temp }}/scrobblix-legacy-startup
           if-no-files-found: error
@@ -517,6 +518,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          retention-days: 7
           name: portable-zip-startup
           path: ${{ runner.temp }}/scrobblix-ordinary-startup
           if-no-files-found: error
@@ -550,6 +552,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          retention-days: 7
           name: windows-installer-qualification
           path: ${{ runner.temp }}/scrobblix-installer-qualification
           if-no-files-found: warn
@@ -559,4 +562,4 @@ jobs:
           name: Scrobblix-Windows-Installer
           path: artifacts/installer
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
