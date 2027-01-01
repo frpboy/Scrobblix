@@ -46,6 +46,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
+          retention-days: 7
           if-no-files-found: error
           name: android-unsigned-release-candidate
           path: |
@@ -158,6 +159,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
+          retention-days: 7
           name: android-preview-evidence-api${{ matrix.api }}
           path: |
             android-evidence
